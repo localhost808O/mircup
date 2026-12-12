@@ -1,0 +1,51 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const root='http://127.0.0.1:8182/';
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ p.setDefaultTimeout(5000);
+ const click=name=>p.getByRole('button',{name,exact:true}).first().click();
+ const get=path=>p.request.get(root+'api/v1/'+path);
+ const post=(path,data)=>p.request.post(root+'api/v1/'+path,{data});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ p.on('response',resp=>{if(resp.status()>=500)console.log(resp.url(),resp.status())});
+ try {
+  await p.goto(root);
+  await click('Открыть SlotBot');
+  await p.getByText('Я уже оплатил проект',{exact:true}).waitFor();
+  await p.screenshot({path:'target/document-action.png',animations:'disabled'});
+  await click('Я уже оплатил проект');
+  await click('Покупатель');
+  await p.getByText('Документ готов',{exact:true}).waitFor();
+  await p.screenshot({path:'target/document-ready.png',animations:'disabled'});
+  const [file]=await Promise.all([p.waitForEvent('download'),p.getByText('Скачать PDF',{exact:true}).click()]);
+  await file.saveAs('target/Micrup-SlotBot.pdf');
+  const bytes=fs.readFileSync('target/Micrup-SlotBot.pdf');
+  assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+  const listing=await (await get('projects/demo1')).json();
+  const docPath='projects/demo1/documents';
+  const results=await Promise.all([post(docPath,listing),post(docPath,listing)]);
+  const d=await results[0].json();
+  assert.equal(d.id,(await results[1].json()).id);
+  assert.equal(d.price,250000);
+  assert.equal((await post(docPath,{publishedAt:1})).status(),409);
+  assert.equal((await get('documents')).headers()['cache-control'],'private, no-store');
+  assert.equal((await get('documents/'+d.id+'/file.pdf')).status(),200);
+  assert.equal((await post('contact',{id:'demo1'})).status(),403);
+  await click('Закрыть');await click('Профиль');await click('Мои документы');
+  await p.getByText('SlotBot',{exact:true}).first().waitFor();
+  await click('Закрыть');await click('Выйти');
+  await p.getByText('Flowly',{exact:true}).first().waitFor();
+  assert.equal((await get('documents/'+d.id+'/file.pdf')).status(),401);
+  assert.equal((await post(docPath,listing)).status(),401);
+  await post('auth',{mode:'demo',id:'seller'});
+  assert.equal((await get('documents/'+d.id+'/file.pdf')).status(),404);
+  assert.equal((await post(docPath,listing)).status(),403);
+  assert.deepEqual(errors,[]);
+  console.log('PASS mobile generation, download, profile, duplicate requests, stale card, private PDF and roles');
+ } catch(e) {console.error(e,await p.locator('dialog').textContent());process.exitCode=1}
+ finally {await browser.close()}
+})();

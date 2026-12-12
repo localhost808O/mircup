@@ -1,0 +1,14 @@
+target/
+data/*
+!data/contract-template.docx
+!data/contract-template.fields.json
+node_modules/
+.idea/
+.gradle/
+build/
+local.properties
+*.log
+.env
+.env.*
+!.env.example
+Micrup-demo.zip

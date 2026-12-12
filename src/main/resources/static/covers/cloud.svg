@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 180" fill="none">
+<defs>
+<linearGradient id="bg" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#dedfff"/><stop offset="0.5" stop-color="#96aaff"/><stop offset="1" stop-color="#526bff"/></linearGradient><linearGradient id="base" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#96aaff"/><stop offset="0.5" stop-color="#526bff"/><stop offset="1" stop-color="#1934c7"/></linearGradient>
+<linearGradient id="milk" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#dedfff"/></linearGradient>
+<linearGradient id="edge" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dedfff"/><stop offset="1" stop-color="#96aaff"/></linearGradient>
+<linearGradient id="veil" x2=".12" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-60%" width="220%" y="-70%" height="270%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1934c7" flood-opacity=".28"/><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1934c7" flood-opacity=".16"/></filter>
+<filter id="blur" x="-50%" y="-120%" width="200%" height="340%"><feGaussianBlur stdDeviation="6"/></filter>
+
+</defs>
+<path fill="url(#bg)" d="M0 0h400v180H0z"/>
+<circle cx="45" cy="175" r="151" fill="url(#veil)" opacity=".55"/><circle cx="327" cy="239" r="167" fill="url(#veil)"/><circle cx="197" cy="239" r="98" fill="url(#veil)"/>
+<ellipse cx="187" cy="50" rx="170" ry="156" fill="url(#glow)" opacity=".52"/>
+<ellipse cx="204" cy="154" rx="59" ry="7" fill="#1934c7" opacity=".21" filter="url(#blur)"/>
+<g filter="url(#shade)">
+<path d="M157 128c-45 0-48-63-4-66 16-55 87-48 94 4 43-2 43 62 2 62Z" fill="url(#milk)" stroke="#fff" stroke-width="2"/>
+<path d="M156 93l89-30-28 57-21-19z" fill="url(#base)"/><path d="M156 93l89-30-55 33 0 16-8-15z" fill="#abc7ff"/><path d="M190 96l55-33-49 38-6 11z" fill="#224be4"/>
+</g>
+</svg>

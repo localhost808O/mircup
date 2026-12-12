@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micrup · Galaxy S26 Ultra</title>
+<link rel="icon" href="/mark.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;color:#22232a;background:radial-gradient(ellipse at 42% 42%,#fafbff,#e3e7ed);font:14px "Segoe UI",sans-serif;display:grid;grid-template-rows:minmax(0,1fr) 54px}
+main{position:relative;overflow:hidden}
+#device{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--zoom,.8));border-radius:34px;background:#0b0b0c;padding:7px;box-shadow:0 0 0 1px #343437,0 0 0 3px #8f9499,0 0 0 4px #4e5056,0 17px 30px #17233238}
+#device:before,#device:after{content:'';position:absolute;width:3px;right:-6px;background:linear-gradient(90deg,#42474d,#8c929b);border-radius:2px}
+#device:before{height:94px;top:20%}#device:after{height:50px;top:34%}
+#screen{height:893px;width:412px;border-radius:27px;position:relative;overflow:hidden;background:#f5f5f7;display:grid;grid-template-rows:33px minmax(0,1fr) 18px;color-scheme:light}
+#status{display:flex;justify-content:space-between;align-items:center;padding:1px 21px 0;font:600 14px Arial,sans-serif}
+#camera{position:absolute;background:#060608;top:10px;left:calc(50% - 7px);width:14px;height:14px;box-shadow:0 0 0 1px #19191b;border-radius:50%}
+#camera:after{content:'';position:absolute;inset:4px;background:radial-gradient(#172b44,#0b0b14);border-radius:50%}
+#gesture{width:115px;height:5px;border-radius:5px;margin:auto;background:currentColor;opacity:.65}
+iframe{border:0;width:100%;height:100%;display:block;min-height:0;color-scheme:inherit}
+.side #screen{height:412px;width:893px;grid-template-rows:minmax(0,1fr) 14px;padding-inline:30px}
+.side #camera{left:8px;top:calc(50% - 7px)}
+.side #status{display:none}
+#screen.dark{background:#101012;color:#fff;color-scheme:dark}
+footer{display:flex;justify-content:center;align-items:center;gap:8px;padding:0 10px 10px;font-weight:600}
+footer span{padding-right:10px}
+button{color:inherit;cursor:pointer;background:#ffffffab;border:1px solid #0001;border-radius:50%;display:grid;place-items:center;width:36px;height:36px}
+button:hover{background:#fff}button[aria-pressed=true]{background:#222;color:white}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body><main><div id="device"><div id="screen">
+<div id="status" aria-hidden="true"><time></time>
+<svg viewBox="0 0 76 16" width="76" height="16" fill="currentColor">
+<path d="M1 5Q10 -2 19 5L10 15Z M23 14L37 1v13Z"/><rect x="44" y="2" width="29" height="12" rx="4" fill="none" stroke="currentColor"/><rect x="46" y="4" width="24" height="8" rx="2"/><path d="M75 5v6" stroke="currentColor"/></svg></div>
+<div id="camera"></div><iframe title="Micrup" src="/app" allow="clipboard-write"></iframe><div id="gesture"></div>
+</div></div></main>
+<footer><span>Galaxy S26 Ultra</span>
+<button id="rotate" aria-pressed="false" title="Повернуть экран" aria-label="Повернуть экран"><svg viewBox="0 0 24 24"><path d="M2 9a10 10 0 0 1 11-7m0 0-3 3m12 10a10 10 0 0 1-11 7m0 0 3-3"/><rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(-45 12 12)"/></svg></button>
+<button id="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+<button id="reload" title="Перезагрузить приложение" aria-label="Перезагрузить приложение"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
+</footer><script>
+const $=q=>document.querySelector(q),device=$('#device');
+function resize(){
+ const side=device.classList.contains('side');
+ device.style.setProperty('--zoom',Math.max(.15,Math.min((innerWidth-44)/(side?907:426),(innerHeight-92)/(side?426:907),1.2)));
+}
+function time(){ $('time').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) }
+$('#rotate').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',device.classList.toggle('side'));resize()};
+function matchTheme(){
+ const frame=$('iframe').contentDocument;
+ if(!frame)return;
+ for(const sheet of frame.styleSheets)for(const rule of sheet.cssRules){
+   if(rule.media && (rule.media.mediaText.includes('prefers-color-scheme')||rule.micrupTheme)){
+     rule.micrupTheme=true;
+     rule.media.mediaText=$('#screen').classList.contains('dark')?'all':'not all';
+   }
+ }
+}
+$('iframe').addEventListener('load',matchTheme);
+$('#theme').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',$('#screen').classList.toggle('dark'));matchTheme()};
+$('#reload').onclick=()=>{$('iframe').src='/app'};
+window.addEventListener('resize',resize);
+resize();time();setInterval(time,10000);
+</script></body></html>

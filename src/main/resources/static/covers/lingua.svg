@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 180" fill="none">
+<defs>
+<linearGradient id="bg" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffe8f3"/><stop offset="0.5" stop-color="#ffb1d5"/><stop offset="1" stop-color="#f286b9"/></linearGradient><linearGradient id="base" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffb1d5"/><stop offset="0.5" stop-color="#f286b9"/><stop offset="1" stop-color="#c4126e"/></linearGradient>
+<linearGradient id="milk" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe8f3"/></linearGradient>
+<linearGradient id="edge" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe8f3"/><stop offset="1" stop-color="#ffb1d5"/></linearGradient>
+<linearGradient id="veil" x2=".12" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-60%" width="220%" y="-70%" height="270%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#c4126e" flood-opacity=".28"/><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#c4126e" flood-opacity=".16"/></filter>
+<filter id="blur" x="-50%" y="-120%" width="200%" height="340%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="bubble" x2=".7" y2="1"><stop stop-color="#ffbed6"/><stop offset=".53" stop-color="#ff458e"/><stop offset="1" stop-color="#f00468"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0h400v180H0z"/>
+<path d="M-50 13Q32 125 202 91T482-80V240H-60Z" fill="url(#veil)" opacity=".42"/><path d="M-72 66Q109 209 286 81Q386 13 490 6V240H-75Z" fill="url(#veil)" opacity=".7"/><path d="M-50 142Q127 236 300 128Q380 74 447 78V240H-80Z" fill="url(#veil)" opacity=".56"/>
+<ellipse cx="187" cy="50" rx="170" ry="156" fill="url(#glow)" opacity=".52"/>
+<ellipse cx="204" cy="154" rx="59" ry="7" fill="#c4126e" opacity=".21" filter="url(#blur)"/>
+<g filter="url(#shade)"><g transform="rotate(-8,170,75)">
+<path d="M139 99C101 55 145 20 189 27c49 8 57 74 1 88q-12 3-28-1l-28 11q8-11 5-26Z" fill="url(#milk)" stroke="#fff"/>
+<path d="M148 72h42" stroke="#fc5a9a" stroke-dasharray="1 17" stroke-linecap="round" stroke-width="10"/></g>
+<path d="M260 128q2 12 13 19l-26-5c-59 16-91-49-43-74 44-23 95 19 56 60Z" fill="url(#bubble)" stroke="#ffc8db"/>
+<path d="M211 102h41" stroke="white" stroke-dasharray="1 16" stroke-linecap="round" stroke-width="9"/>
+</g>
+</svg>
